@@ -20,7 +20,13 @@ Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
 ## Additional Lean checks
 
-Lean proves the digit lemma after integer-slope reduction and the finite mesh, slope, decoder and endpoint entropy estimates. The continuous construction, entropy obstruction and final attainment theorem remain written arguments. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+Lean proves the digit lemma after integer-slope reduction and the finite mesh, slope, decoder and endpoint entropy estimates. The extension below adds the continuous constructions. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+
+## Further Lean results
+
+For nonempty finite sets of rational slopes, Lean proves both construction bounds in Theorem 1. At log-Lipschitz regularity it gives $A(F)<d(T)+ε$ for every $ε>0$. Under each unbounded nondecreasing relaxation it gives $A(F)≤d(T)$. For at least two slopes it also proves the lower bound of one half. The general lower bound, variation obstruction and critical nonattainment remain outside Lean.
+
+[Proof guide and replay](lean/extension/README.md) · [Axiom report](lean/extension/audit.txt)
 
 ## Provenance
 

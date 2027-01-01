@@ -1,0 +1,67 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking supplement/Counting.lean
+Checking supplement/Slopes.lean
+'Smooth.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.grid_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.rare_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.rare_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Mesh.lean
+'Smooth.grid_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.grid_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.vertex_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/MeshLimit.lean
+'Smooth.Scheme.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.Scheme.osc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Transfer.lean
+'Smooth.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Decoder.lean
+'Smooth.alphabet_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.decode_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Entropy.lean
+'Smooth.endpoint_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Digits.lean
+'Smooth.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/BillEstimate.lean
+'Smooth.Scheme.total_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/BinCoding.lean
+'Smooth.bin_coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Regularity.lean
+'Smooth.Scheme.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.Scheme.modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/BinBridge.lean
+'Smooth.Scheme.entropy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Coarsening.lean
+'Smooth.divide_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Radices.lean
+'Smooth.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Dimension.lean
+'Smooth.Scheme.all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Construction.lean
+'Smooth.relaxed_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.critical_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/RationalSlopes.lean
+'Smooth.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.scale_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/RationalConstruction.lean
+'Smooth.relaxed_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.critical_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/PairBound.lean
+'Smooth.pair_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.eventual_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/DimensionBounds.lean
+'Smooth.rate_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.half_le_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/InfimumBounds.lean
+'Smooth.upper_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.half_le_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.critical_infimum_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Interpolation.lean
+'Smooth.Scheme.at_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.Scheme.on_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.Scheme.uniform_polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
