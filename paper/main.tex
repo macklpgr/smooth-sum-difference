@@ -30,7 +30,7 @@
 \color{coal}\thispagestyle{first}
 \noindent{\fontsize{23}{27}\selectfont\bfseries How smooth can a sum--difference\\[3pt] construction be?\par}
 \vspace{10pt}
-\noindent Mack Grenfell\hfill{\small 31 December 2026}\par
+\noindent Mack Grenfell\hfill{\small v1.0.1 \enspace 1 January 2027}\par
 \vspace{15pt}
 \noindent Let $T$ consist of $r\ge3$ distinct rational numbers. For a finite set of pairs $(x,y)$ in the real plane write $D$ for the number of distinct $x$ and $M$ for the largest number of distinct $y+tx$ over $t\in T$. Put
 \[
@@ -60,8 +60,9 @@ In the middle row, for every fixed $C<\infty$ there is $\eta(C,T)>0$ such that $
 
 \newpage
 \section{From finite sets to local entropy}
-Compare \cite[Section 1.1]{tao} with inputs swapped and target infinity. Rational coordinates suffice. Map a basis of the rational span of the coordinates to rational numbers, avoiding the finitely many hyperplanes that collapse distinct target or image values. We use the type-class argument of \cite{ruzsa,gr} after separation to retain the same weights for every conditional law.
-Multiplying every slope and $F$ by the same positive integer changes each binned entropy by a bounded amount. We may assume $T\subset\Z$. All logarithms below have base two.
+For the fixed-slope exponent see Tao \cite[Section 1.1]{tao}, with inputs swapped and target infinity, and Li \cite[Proposition 9]{li} for the set--entropy equivalence after projectively normalizing three input slopes to $0,1,\infty$. Rational coordinates suffice by mapping a basis of their rational span into $\mathbb Q$ off finitely many hyperplanes of coincidences. Ruzsa's weighted equivalence \cite{ruzsa} is stated in \cite[Theorem 3]{ln}. For explicit three-slope weights see also Tomar \cite[Theorem 1.1]{tomar}. We separate first, then use the type argument of \cite{gr} to obtain one choice of weights at $d$ for all conditional laws.
+
+Multiplying all slopes and $F$ by the same positive integer preserves the finite counts by scaling heights and changes each binned entropy by a bounded amount. We may assume $T\subset\Z$. All logarithms below have base two.
 
 \begin{lemma}\label{weights}
 There are weights $p_t\ge0$ summing to one such that for every finite random pair $(X,Y)$,
@@ -71,7 +72,7 @@ There are weights $p_t\ge0$ summing to one such that for every finite random pai
 Also $1/2\le d\le1-1/(r-1/2)<a$.
 \end{lemma}
 \begin{proof}
-Two distinct images recover $X$, giving the lower bound. Consider the vectors with entries $\log|\{y+tx\}|/\log D$ for finite configurations. The closure of this set is convex. In a product of two configurations encode coordinates by $(x_1+\lambda x_2,y_1+\lambda y_2)$, avoiding the finitely many $\lambda$ which collapse different values of any listed projection or the target. Counts multiply. Varying the numbers of copies approximates any convex combination. Separate the closed convex set from the open box $(-\infty,d)^r$. The separating normal facing the set has nonnegative coordinates, hence can be normalized to $p$.
+Two distinct images recover $X$, giving the lower bound. Consider the vectors with entries $\log|\{y+tx\}|/\log D$ for finite configurations. The closure of this set is convex. In a product of two configurations encode coordinates by $(x_1+\lambda x_2,y_1+\lambda y_2)$, avoiding the finitely many $\lambda$ which collapse different values of any listed projection or the target. Counts multiply. Varying the numbers of copies approximates any convex combination. Separate the closed convex set from the open box $(-\infty,d)^r$. The separating normal facing the set is nonnegative since the box extends to $-\infty$ in each coordinate. Normalize it to have sum one. The supremum over the box is then $d$, so $\sum_t p_t\log|\{y+tx\}|\ge d\log D$.
 
 For a rational law with $H(X)>0$ take all words of a fixed joint type on a multiple of its denominator. Each projection has its entire induced type class as image, by permuting positions. Encode words as above and use $\log|\text{type class}|=nH+O(\log n)$ by Stirling's formula. Division and approximation prove the inequality and place the vector of entropy ratios in the same closed set. The case $H(X)=0$ is immediate.
 
@@ -83,11 +84,15 @@ Choose three slopes $b<c<e$. With independent fair bits $V,W$ set
 Then $H(X)=2$. The three ratios are $1/2,1/2,3/4$ and all others are at most one. Mix this vector with weight $4/5$ and the vector for $Y=-eX$ with weight $1/5$, using a fair bit for $X$ in the latter. Each of the three ratios is now $3/5$. Give this mixture mass $5/2$ and give each remaining slope $t$ mass one on $Y=-tX$. Normalize by $r-1/2$. Every coordinate loses at least $1/(r-1/2)$ from one.
 \end{proof}
 
-\noindent Applying the lemma to $(\lfloor 2^nU\rfloor,\lfloor 2^nF(U)\rfloor)$ costs only $O_T(1)$ bits from rounding, since each projected integer differs from $\lfloor2^nY_t\rfloor$ by a bounded integer. Hence $A_n(F)\ge d-O_T(1/n)$ for every continuous $F$. The same argument works conditionally on any dyadic input interval.
+\noindent Put $D_j=\lfloor 2^jU\rfloor$. Given $D_j=i$ with $0\le j\le n$, $D_n$ has $n-j$ fair bits. Apply the lemma to $(D_n,\lfloor2^n F(U)\rfloor)$ under this law. Each projected integer differs from $\lfloor2^nY_t\rfloor$ by a bounded integer, hence
+\[
+ \sum_t p_t H(\lfloor2^nY_t\rfloor\mid D_j=i)\ge d(n-j)-O_T(1).
+\]
+In particular $A_n(F)\ge d-O_T(1/n)$ by taking $j=0$.
 
 \newpage
 \section{What small variation forces}
-Let $D_j=\lfloor 2^jU\rfloor$, $Q_t=\lfloor 2^NY_t\rfloor$, and let $L_j$ linearly interpolate $F$ on the dyadic grid at level $j$. Write $S_j=L_j'(U)$ off the grid. These slopes form a martingale for the input digits. Its mean absolute value $V_j=\E|S_j|$ is the polygonal variation.
+Put $Q_t=\lfloor 2^NY_t\rfloor$ and let $L_j$ linearly interpolate $F$ on the dyadic grid at level $j$. Write $S_j=L_j'(U)$ off the grid. These slopes form a martingale for the input digits. Its mean absolute value $V_j=\E|S_j|$ is the polygonal variation.
 
 \begin{lemma}\label{small}
 For any sequence of functions with a common bound $\omega_F\le C\ell$, if $V_N=o(N)$ then $\sum_t H(Q_t)\ge (r-1)N-o(N)$.
@@ -99,7 +104,7 @@ Put $R_j=|S_{j+1}-S_j|/(1+|S_j|)$. For $\phi(x)=|x|-\ln(1+|x|)$, twice integrati
 \]
 Indeed $1+|x+su|\le1+|x|+s|u|$ for $0\le s\le1$. Taking expectations and telescoping yields $\sum_{j<N}\E\phi(R_j)\le V_N$, so $\sum_{j<N}\E R_j=o(N)$ by Jensen.
 
-For fixed $\delta>0$ mark a start $j<N$ if any forward interval $[j,j+k)$ ending by $N$ has average $R_i$ exceeding $\delta$. For each path greedily take such an interval at the first uncovered marked start. The disjoint intervals cover all marks, hence the expected number of marks is $o(N)$.
+For fixed $\delta>0$ mark a start $j<N$ if any forward interval $[j,j+k)$ ending by $N$ has average $R_i$ exceeding $\delta$. For each path greedily take such an interval at the first uncovered marked start. The disjoint intervals cover all marks, hence the expected number of marks is at most $\delta^{-1}\sum_{j<N}\E R_j=o(N)$.
 Elsewhere $1+|S_{j+k}|\le(1+|S_j|)e^{\delta k}$ and $R_{j+k}\le(k+1)\delta$ when defined. Since $|L_{i+1}(U)-L_i(U)|\le 2^{-i-1}|S_{i+1}-S_i|$, the relative error
 \[
  \frac{2^j|F(U)-L_j(U)|}{1+|S_j|}
@@ -107,32 +112,46 @@ Elsewhere $1+|S_{j+k}|\le(1+|S_j|)e^{\delta k}$ and $R_{j+k}\le(k+1)\delta$ when
 \]
 can be made arbitrarily small except on $o(N)$ starts in expectation, dropping the final $\lceil 2\log(N+1)\rceil$ starts and choosing $\delta$ sufficiently small.
 
-For every real $v$ at least $r-1$ slopes have $|v+t|\ge c_T(1+|v|)$ for some fixed $c_T>0$, by separation on bounded intervals and growth at infinity. Fix a block length $k$. Given $D_j$, select these slopes for $v=S_j$. Whenever the relative error is at most $c_T 2^{-k}$ and $j+k\le N$, each selected $Q_t$ locates $U$ in an interval of length $O_T(2^{-j-k})$ by inverting the affine approximation. Thus $D_{j+k}$ has $O_T(1)$ possible values there. Revealing the error flag costs at most one bit and on failure at most $k$ extra bits are needed. Sum $I(Q_t;D_{j+k}\mid D_j)$ over slopes and disjoint blocks starting at $j=0,k,2k,\ldots$. The chain rule bounds $\sum_t H(Q_t)$ below by $(r-1)\lfloor N/k\rfloor(k-O_T(1))-o_k(N)$. Let $k$ tend to infinity.
+For every real $v$ at least $r-1$ slopes have $|v+t|\ge c_T(1+|v|)$ for some fixed $c_T>0$, by separation on bounded intervals and growth at infinity. Fix a block length $k$. Given $D_j$, select these slopes for $v=S_j$. Whenever the relative error is at most $c_T 2^{-k}$ and $j+k\le N$, each selected $Q_t$ locates $U$ in an interval of length $O_T(2^{-j-k})$ by inverting the affine approximation. Thus $D_{j+k}$ has $O_T(1)$ possible values there. A flag costs one bit even if failure is not determined by the prefix. On failure allow all $k$ bits. Since $D_j$ determines the selection and leaves the next $k$ bits fair, averaging over prefixes gives
+\[
+ \sum_t I(Q_t;D_{j+k}\mid D_j)\ge(r-1)(k-L_T-k f_j),
+\]
+where $L_T$ bounds the flag and ambiguity cost and $f_j$ is the probability of exceeding the error tolerance. For fixed $k$ choose $\delta$ small enough that $\sum_j f_j=o_k(N)$, counting the discarded starts as failures. Sum over disjoint blocks at $j=0,k,2k,\ldots$. By the chain rule $\sum_t H(Q_t)\ge(r-1)\lfloor N/k\rfloor(k-L_T)-o_k(N)$. Let $k$ tend to infinity.
 \end{proof}
 
 \newpage
 \section{Why the critical infimum is never reached}
-If $\omega_F=o(\ell)$ then $V_N=o(N)$, so Lemma~\ref{small} gives $\liminf A_N\ge a$. Equality holds for a continuous piecewise linear function taking each slope $-t$ on one interval of length $1/r$. For each projection just one piece is constant. Conditioning on the piece changes entropy by at most $\log r$.
+If $\omega_F=o(\ell)$ then $V_N\le2^N\omega_F(2^{-N})=o(N)$, so Lemma~\ref{small} gives $\liminf A_N\ge a$. Equality holds for a continuous piecewise linear function taking each slope $-t$ on one interval of length $1/r$. For each projection just one piece is constant. Conditioning on the piece changes entropy by at most $\log r$.
 
-Suppose now that $\omega_F\le C\ell$ and that along some sequence $N\to\infty$, allowing $F$ to vary, $A_N\to d$. Fix $\alpha$ with $d/a<\alpha<1$. We must have $V_{\lfloor\alpha N\rfloor}\ge cN$ for some $c>0$ eventually. Otherwise apply Lemma~\ref{small} on a subsequence at that earlier level and use monotonicity of binned entropy to get $\liminf A_N\ge \alpha a>d$ there.
+Suppose now that $\omega_F\le C\ell$ and that along some sequence $N\to\infty$, allowing $F$ to vary, $A_N\to d$. Fix $\alpha$ with $d/a<\alpha<1$. Put $J=\lfloor\alpha N\rfloor$. We must have $V_J\ge cN$ for some $c>0$ eventually. Otherwise apply Lemma~\ref{small} on a subsequence at that earlier level and use monotonicity of binned entropy to get $\liminf A_N\ge \alpha a>d$ there.
 
 Partition the input digits into full blocks of length $m=\lfloor\sqrt N\rfloor$, discarding a terminal remainder. On each starting cell $D_j=i$ we have
 \[
  \sum_t p_t I(Q_t;D_{j+m}\mid D_j=i)\ge dm-O_{C,T}(\log(N+2)).
  \tag{1}
 \]
-Indeed replace $Q_t$ by the coarser output at precision $j+m$. Its weighted entropy on the cell is at least $dm-O_T(1)$ by Lemma~\ref{weights}, since the input supplies $m$ fair bits. After specifying $D_{j+m}$ each output occupies $O_{C,T}(N+1)$ bins by the modulus.
+Indeed replace $Q_t$ by the coarser output at precision $j+m$. This is a function of $Q_t$. Its weighted entropy on the cell is at least $dm-O_T(1)$ by Lemma~\ref{weights}, since the input supplies $m$ fair bits. After specifying $D_{j+m}$ each output occupies $O_{C,T}(N+1)$ bins by the modulus.
 
-Call a starting cell large if $|S_j|\ge cN/2$. On every block after $\lfloor\alpha N\rfloor$ these cells have total probability bounded below independently of $N$, since $V_j$ is nondecreasing and $|S_j|\le C(N+1)$. On them we can replace $d$ in (1) by a constant strictly closer to one, in aggregate.
-
-Indeed $\sum_{i<N}\E|S_{i+1}-S_i|^2\le C^2(N+1)^2$ by orthogonality. Consequently
+For block starts $j\ge J$ put $E_j=\{|S_j|\ge cN/2\}$, a union of starting cells. Since $cN\le V_j\le cN/2+C(N+1)\p(E_j)$,
+\[
+ W=m\sum_{j\ge J}\p(E_j)\ge \frac{c}{4(C+1)}\big((1-\alpha)N-2m\big).
+\]
+We improve (1) on these cells. Indeed $\sum_{i<N}\E|S_{i+1}-S_i|^2\le C^2(N+1)^2$ by orthogonality. Consequently
 \[
  \sum_j\sum_{i=j}^{j+m-1}\E|S_i-S_j|^2=O_C(mN^2),\qquad
  \sum_{i<N}\E\big[2^{2i}|F(U)-L_i(U)|^2\big]=O_C(N^2),
 \]
 where $j$ runs over block starts. The second estimate follows from the interpolation bound in Lemma~\ref{small} by weighted Cauchy--Schwarz with weights $2^{i-l-1}$ for $i\le l<N$, and the geometric tail from $\|F-L_N\|_\infty\le C(N+1)2^{-N}$.
 
-Subdivide large blocks into fixed lengths $k$, losing fewer than $k$ bits per block. At all but $o_k(N)$ starts $i$ in expectation, $|S_i|\ge cN/4$ and $2^i|F(U)-L_i(U)|\le cN2^{-k}/16$ on the large cells, by the two estimates. Now every slope permits the decoding in Lemma~\ref{small}. The large-cell flag is known given $D_i$. Summing by the chain rule gives at least $(1-O_T(1)/k)$ bits per large-cell digit, up to $o_k(N)$ total error. Choose $k$ so this exceeds $d$. Using (1) elsewhere yields $\sum_t p_t H(Q_t)\ge(d+\eta)N$ eventually for some $\eta>0$, a contradiction. This proves the uniform gap.
+On $E_j$ take successive subblocks of fixed length $k$, losing fewer than $k$ digits per block. Count a failure at a subblock start $i$ if
+\[
+ |S_i-S_j|>cN/4\quad\text{or}\quad 2^i|F(U)-L_i(U)|>cN2^{-k}/16.
+\]
+By the two estimates the expected total number of failures on these cells is $O_{C,c}(m+4^k)$. Otherwise $|S_i+t|\ge cN/8$ for every $t$ and large $N$, so inversion as in Lemma~\ref{small} costs at most $L_T$ bits including the flag, increasing $L_T$ if needed. Membership in $E_j$ is known from $D_i$, leaving the next $k$ bits fair. Use this estimate in place of (1) on $E_j$ and (1) elsewhere. The chain rule gives
+\[
+ \sum_t p_t H(Q_t)\ge dN+(1-L_T/k-d)W-O_{C,T,c}\big(\sqrt N(\log N+k)+k4^k\big).
+\]
+Fix $k$ with $1-L_T/k>d$. This contradicts $A_N\to d$. Since the functions could vary with $N$ and $A_N\ge d-O_T(1/N)$, the gap is uniform.
 
 \newpage
 \section{Filling every digit}
@@ -145,9 +164,13 @@ For every $\epsilon>0$ and arbitrarily large integers $B$, there is $g:[B]\to[B]
 \]
 \end{lemma}
 \begin{proof}
-Start with a finite configuration having $\log M/\log D<d+\epsilon/2$. Keep one point for each $x$. Take the $k$-fold product, with $B=D^k$ distinct first coordinates in $\R^k$. Choose a random additive map $\psi$ from the subgroup generated by all input and output vectors to $\R/\Z$, by giving a free abelian basis independent uniform circle values. Such a basis exists since this is a finitely generated torsion-free abelian group. Each nonzero difference maps uniformly onto the circle. Put $q(x)=\lfloor B\{\psi(x)\}\rfloor$, with braces denoting the representative in $[0,1)$.
+Start with a finite configuration having $\log M/\log D<d+\epsilon/2$. Keep one point for each $x$. Take the $k$-fold product, with $B=D^k$ distinct first coordinates in $\R^k$. Choose a random additive map $\psi$ from the subgroup generated by all input and output vectors to $\R/\Z$, by giving a free abelian basis independent uniform circle values. Such a basis exists since this is a finitely generated torsion-free abelian group. Each nonzero difference maps uniformly onto the circle. Put $\beta(x)=\lfloor B\{\psi(x)\}\rfloor$, with braces denoting the representative in $[0,1)$.
 
-For distinct $x,x'$ the chance of $q(x)=q(x')$ is at most $2/B$, since the circle difference must be within $1/B$ of zero. The expected number of ordered collisions including the diagonal is at most $3B$. Thus some map occupies at least $B/3$ bins by Cauchy--Schwarz. Choose one point per occupied bin $i=q(x)$ and give it height $q(y)$. For each integer $t$, $q(y)+tq(x)$ differs from $q(y+tx)$ by a bounded integer depending on $T$ and a multiple of $B$ with bounded multiplier. Thus there are $O_T(M^k)$ projected values.
+For distinct $x,x'$ the chance of $\beta(x)=\beta(x')$ is at most $2/B$, since the circle difference must be within $1/B$ of zero. The expected number of ordered collisions including the diagonal is at most $3B$. Thus some map occupies at least $B/3$ bins by Cauchy--Schwarz. Choose one point per occupied bin $i=\beta(x)$ and give it height $\beta(y)$. For $t\in T$, additivity modulo one gives
+\[
+ \beta(y)+t\beta(x)=\beta(y+tx)+aB+b,\qquad a,b\in\Z,\quad |a|+|b|=O_T(1).
+\]
+Indeed the wrap around the circle and the rounding error are both bounded in terms of $|t|$. Thus there are $O_T(M^k)$ projected values.
 
 Translate the occupied bins cyclically, keeping their heights. At most $O(\log B)$ translates cover $[B]$ since averaging covers at least a third of the remainder at each step. Each translate contributes at most twice as many projected values by wraparound. Choose one height per digit and reset $g(0)=0$. The count is $O_T(M^k\log B)+1$, as required for large $k$.
 \end{proof}
@@ -177,15 +200,21 @@ Write $v_j$ for the slope of the level $j$ cell containing $U$, with $v_0=0$. Gi
 \]
 
 \paragraph{What the decoder needs.}
-At step $j$ call the parent high if $|v_{j-1}|>B_j$. Send the high flags through level $n$ at cost at most $n$ bits. A low parent always uses the digit rule. If the input digit is $i$, the increment of the projected left endpoint in units of $1/P_j$ is then $g_j(i)+ti$, costing at most $(d+\epsilon_j)\log B_j$ bits of entropy. At a high parent send the input digit instead. At the beginning of each consecutive high run also send the exact parent slope. Its magnitude is at most $B_{j-1}^2+B_{j-1}$, since the previous parent was low. This costs $O(\log B_j)$ bits and the explicit rule now determines all increments along the run. No slope is needed on returning to low parents.
+Let $Z_j$ indicate a high parent, $|v_{j-1}|>B_j$, and $R_j$ the start of a high run. Send the flags $Z_1,\ldots,Z_n$ in $n$ bits. For each fixed $t$ send a symbol $W_j$ as follows. A low parent always uses the digit rule. Send just $g_j(i)+ti$ for input digit $i$, the projected left endpoint increment in units of $1/P_j$. At a high parent send $i$ instead. At a run start include the integer parent slope. Its magnitude is at most $B_{j-1}^2+B_{j-1}$ since the preceding parent was low. This costs $O(\log B_j)$ bits and determines the subsequent slopes and increments along the run given the digits. Thus the decoder recovers the projected endpoint without recovering the low digits. By the alphabet bounds,
+\[
+ H(W_j\mid Z_1,\ldots,Z_n)
+ \le \p(Z_j=0)(d+\epsilon_j)\log B_j+
+ \big(\p(Z_j=1)+O(\p(R_j=1))\big)\log B_j .
+\]
+
 \newpage
 \section{Attainment and the choice of radices}
-Conditioning first on the flag string justifies adding the logarithms of the corresponding alphabet sizes even when the symbols are dependent. The decoder recovers the projected left endpoint at level $n$. The oscillation estimate costs only $O_T(\log(n+2))$ further bits to locate the projected value at precision $N_n=\lfloor\log P_n\rfloor$. Consequently, with constants in the last term allowed to depend on the sequence,
+We have $R_j\le Z_j$, $Z_1=0$ and $\p(Z_j=1)\le B_{j-1}^{-1}+4B_{j-1}^{-2}$ for $j\ge2$ by monotonicity. At $N_n=\lfloor\log P_n\rfloor$ the oscillation costs $O_T(\log(n+2))$ more bits, with constant depending on the radix sequence. By the chain rule
 \begin{align*}
  \hh_{N_n}(Y_t)\le {}&\sum_{j=1}^n(d+\epsilon_j)\log B_j + n\\
  &+O\left(\sum_{j=2}^n\frac{\log B_j}{B_{j-1}}\right)+O_T(\log(n+2)).
 \end{align*}
-The high-parent bound uses monotonicity of the radices. Since $N_{n+1}/N_n\to1$, the upper dimension is controlled at all precisions by monotonicity of the dyadic entropies.
+Since $N_{n+1}/N_n\to1$, the upper dimension is controlled at all precisions by monotonicity of the dyadic entropies.
 
 \paragraph{At the logarithmic threshold.}
 Fix $\epsilon>0$ and take an arbitrarily large constant radix $B$ from Lemma~\ref{digits}. We have $\omega_F=O_B(\ell)$ since $j=O(\log(2/h))$ in the modulus estimate. The bound gives
@@ -201,13 +230,17 @@ Choose a strictly increasing sequence of admissible radices with errors tending 
 \]
 This is possible however slowly $L$ grows. For $1/P_j\le h<1/P_{j-1}$ and large $j$ we have $B_{2j}^4\le L(2^{j/2})\le L(1/h)$. The required modulus follows. Divide by $\log P_n=\sum_{j\le n}\log B_j$. The weighted averages of $\epsilon_j$, $1/\log B_j$ and $1/B_{j-1}$ with weights $\log B_j$ tend to zero, since their tails are uniformly small and every fixed prefix has vanishing relative weight. The remaining $O_T(\log(n+2))$ term is also $o(\log P_n)$. Thus $A(F)=d$ by the finite lower bound. This completes the proof of Theorem~\ref{th}.
 
+
 \smallskip\noindent\small\textbf{Provenance.} OpenAI Codex developed the arguments and wrote this preprint under Mack Grenfell's direction. Gemini Neon reviewed an earlier draft. No human mathematical verification or peer review is claimed.
 \begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
 \bibitem{gr} B. Green and I. Ruzsa, \href{https://arxiv.org/abs/1712.02108}{On the arithmetic Kakeya conjecture of Katz and Tao}.
 \bibitem{kt} N. Katz and T. Tao, \href{https://arxiv.org/abs/math/9906097}{A new bound on partial sum-sets and difference-sets, and applications to the Kakeya conjecture}.
+\bibitem{ln} C. W. Lau and C. Nair, \href{https://chandra.ie.cuhk.edu.hk/pub/papers/comb/Sumset-Entropy.pdf}{Information inequalities via ideas from additive combinatorics}.
+\bibitem{li} E. Li, \href{https://arxiv.org/abs/2612.38451}{A proof of Tao's conjecture on sum--difference exponents and rational complexity}.
 \bibitem{ruzsa} I. Ruzsa, \href{https://doi.org/10.1002/rsa.20248}{Sumsets and entropy}.
 \bibitem{tao} T. Tao, \href{https://arxiv.org/abs/2511.15135}{Sum-difference exponents for boundedly many slopes, and rational complexity}.
 \bibitem{shin} T. Shin, \href{https://arxiv.org/abs/2612.36044}{A Gaussian lower bound construction for the sum-difference constant}, 2026.
+\bibitem{tomar} T. S. Tomar, \href{https://www.mefyi.com/papers/sum-difference-exponents/}{Certified upper bounds for two sum-difference exponents}.
 \bibitem{zong} Y. Zong, \href{https://arxiv.org/abs/2612.32114}{Sum-difference entropy and the classical value of repeated GHZ}, 2026.
 \end{thebibliography}
 \end{document}

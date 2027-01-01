@@ -1,14 +1,20 @@
 # How smooth can a sum–difference construction be?
 
-Mack Grenfell · 31 December 2026 · Preprint
+Mack Grenfell · 1 January 2027 · Preprint
 
-[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Version 1.0.0](https://github.com/macklpgr/smooth-sum-difference/releases/tag/v1.0.0)
+[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [v1.0.1](https://github.com/macklpgr/smooth-sum-difference/releases/tag/v1.0.1)
 
-For at least three distinct rational slopes we minimize the largest upper information dimension of the projections of a continuous graph with uniform input. At log-Lipschitz regularity the infimum equals the finite projection exponent, but no function attains it. A fixed modulus constant forces a positive gap. Any unbounded nondecreasing relaxation allows attainment, while a little-oh improvement gives the larger optimum attained by a piecewise linear function.
+For at least three distinct rational slopes we minimize the largest upper information dimension of the projections of a continuous graph with uniform input. At log-Lipschitz regularity the infimum equals the finite projection exponent, but no function attains it. For a fixed modulus constant the gap is uniform over all such functions, even for the liminf of the largest normalized projection entropy. Any unbounded nondecreasing relaxation allows attainment, while a little-oh improvement gives the larger optimum attained by a piecewise linear function.
+
+## Changes since [v1.0.0](https://github.com/macklpgr/smooth-sum-difference/releases/tag/v1.0.0)
+
+Corrected the conditional entropy statement to use the remaining input bits. Expanded the uniform gap and continuous construction arguments, with further references on weighted inequalities and earlier entropy equivalences.
 
 ## Scope and verification
 
-The threshold concerns projected measures. The numerical value of the three-slope sum–difference exponent remains open. The proof is a written argument. The companion [packing dimension paper](https://github.com/macklpgr/packing-thresholds) uses the same digit lemma.
+The finite exponent for the three slopes $-1,0,1$ is the reciprocal of the restricted sum–difference exponent. Its exact value remains open.
+
+The distinction between measures and sets matters even for the modulus $h\log(2/h)\log(2+\log(1/h))$ near zero. For these three slopes, a continuous function can attain the finite optimum below $2/3$ for the largest upper information dimension. By the companion [packing dimension paper](https://github.com/macklpgr/packing-thresholds), on every positive-measure input set at least one of the three projected sets has packing dimension at least $2/3$. The two proofs share a digit lemma.
 
 Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
