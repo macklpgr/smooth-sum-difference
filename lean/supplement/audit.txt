@@ -1,0 +1,23 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking Counting.lean
+Checking Transfer.lean
+'Smooth.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Digits.lean
+'Smooth.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Slopes.lean
+'Smooth.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.grid_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.rare_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.rare_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Mesh.lean
+'Smooth.grid_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.grid_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.vertex_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Decoder.lean
+'Smooth.alphabet_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.decode_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Entropy.lean
+'Smooth.endpoint_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]

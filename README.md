@@ -18,8 +18,14 @@ The distinction between measures and sets matters even for the modulus $h\log(2/
 
 Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
+## Additional Lean checks
+
+Lean proves the digit lemma after integer-slope reduction and the finite mesh, slope, decoder and endpoint entropy estimates. The continuous construction, entropy obstruction and final attainment theorem remain written arguments. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+
 ## Provenance
 
 OpenAI Codex developed the arguments and wrote this preprint under Mack Grenfell’s direction. Gemini Neon reviewed an earlier draft. The manuscript has received AI checks. No human mathematical verification or peer review is claimed. Corrections and references to prior work are welcome in [Issues](https://github.com/macklpgr/smooth-sum-difference/issues).
 
 The [paper](paper/LICENSE) is licensed under CC BY 4.0.
+
+The [Lean code](lean/LICENSE) is available under MIT.
