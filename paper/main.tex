@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=28mm,vmargin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true]{hyperref}
+\definecolor{coal}{HTML}{000000}
+\definecolor{blue}{HTML}{242424}
+\hypersetup{pdfauthor={Mack Grenfell},pdftitle={How smooth can a sum--difference construction be?},linkcolor=blue,citecolor=blue,urlcolor=blue}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\itshape Regularity and sum--difference exponents}
+\fancyhead[R]{\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\calH}{\mathcal H}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\D}{\mathcal D}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\p}{\mathbb P}
+\newcommand{\hh}{\mathsf H}
+\newcommand{\osc}{\operatorname{osc}}
+\begin{document}
+\color{coal}\thispagestyle{first}
+\noindent{\fontsize{23}{27}\selectfont\bfseries How smooth can a sum--difference\\[3pt] construction be?\par}
+\vspace{10pt}
+\noindent Mack Grenfell\hfill{\small 31 December 2026}\par
+\vspace{15pt}
+\noindent Let $T$ consist of $r\ge3$ distinct rational numbers. For a finite set of pairs $(x,y)$ in the real plane write $D$ for the number of distinct $x$ and $M$ for the largest number of distinct $y+tx$ over $t\in T$. Put
+\[
+ d=d(T)=\inf_{D>1}\frac{\log M}{\log D}, \qquad a=1-\frac1r.
+\]
+Thus $1/d$ is the sum--difference exponent with target $x$. For $T=\{-1,0,1\}$ take $x=u-v$, $y=u+v$. The three images are $2v,u+v,2u$. In this case of the Katz--Tao problem \cite{kt}, the lower bound $\log_4 12$ follows from \cite[Theorem 1]{zong} and \cite[Theorem 1.1]{shin}. Equality remains conjectural \cite[Conjecture 4.3]{shin}.
+
+Can one continuous function on an interval realize the finite optimum? Let $U$ be uniform on $[0,1]$, set $Y_t=F(U)+tU$, and use entropy in bits. Write
+\[
+ \hh_n(Y)=H(\lfloor 2^nY\rfloor),\quad
+ A_n(F)=\max_{t\in T}\hh_n(Y_t)/n,\quad A(F)=\limsup_n A_n(F).
+\]
+Thus $A$ is the largest upper information dimension of the projected laws. Put $\ell(h)=h\log_2(2/h)$ for $0<h\le1$, and let $\omega_F$ denote the usual modulus of continuity.
+\begin{theorem}\label{th}
+We have $d<a$. The infima of $A$ for continuous $F$ are as follows, where $L\ge1$ is any nondecreasing function tending to infinity.
+\[
+\begin{array}{lcc}
+\text{Regularity as } h\downarrow0 & \inf A & \text{Attained}\\ \hline
+\omega_F(h)=o(\ell(h)) & a & \text{yes}\\
+\omega_F(h)=O(\ell(h)) & d & \text{no}\\
+\omega_F(h)=O(\ell(h)L(1/h)) & d & \text{yes}
+\end{array}
+\]
+In the middle row, for every fixed $C<\infty$ there is $\eta(C,T)>0$ such that $\omega_F\le C\ell$ on $(0,1]$ implies $\liminf_n A_n(F)\ge d+\eta(C,T)$.
+\end{theorem}
+\noindent For $T=\{-1,0,1\}$, $1/d>\log_4 12$ is thus equivalent to one log-Lipschitz function having all three upper information dimensions strictly below $1/\log_4 12$. Approaching the optimum at that regularity requires letting the constant grow.
+
+\newpage
+\section{From finite sets to local entropy}
+Compare \cite[Section 1.1]{tao} with inputs swapped and target infinity. Rational coordinates suffice. Map a basis of the rational span of the coordinates to rational numbers, avoiding the finitely many hyperplanes that collapse distinct target or image values. We use the type-class argument of \cite{ruzsa,gr} after separation to retain the same weights for every conditional law.
+Multiplying every slope and $F$ by the same positive integer changes each binned entropy by a bounded amount. We may assume $T\subset\Z$. All logarithms below have base two.
+
+\begin{lemma}\label{weights}
+There are weights $p_t\ge0$ summing to one such that for every finite random pair $(X,Y)$,
+\[
+                 \sum_t p_t H(Y+tX)\ge d H(X).
+\]
+Also $1/2\le d\le1-1/(r-1/2)<a$.
+\end{lemma}
+\begin{proof}
+Two distinct images recover $X$, giving the lower bound. Consider the vectors with entries $\log|\{y+tx\}|/\log D$ for finite configurations. The closure of this set is convex. In a product of two configurations encode coordinates by $(x_1+\lambda x_2,y_1+\lambda y_2)$, avoiding the finitely many $\lambda$ which collapse different values of any listed projection or the target. Counts multiply. Varying the numbers of copies approximates any convex combination. Separate the closed convex set from the open box $(-\infty,d)^r$. The separating normal facing the set has nonnegative coordinates, hence can be normalized to $p$.
+
+For a rational law with $H(X)>0$ take all words of a fixed joint type on a multiple of its denominator. Each projection has its entire induced type class as image, by permuting positions. Encode words as above and use $\log|\text{type class}|=nH+O(\log n)$ by Stirling's formula. Division and approximation prove the inequality and place the vector of entropy ratios in the same closed set. The case $H(X)=0$ is immediate.
+
+Choose three slopes $b<c<e$. With independent fair bits $V,W$ set
+\[
+ X=V+\lambda W,\quad Y=-bV-c\lambda W,\qquad
+ \lambda=(e-b)/(e-c)>1.
+\]
+Then $H(X)=2$. The three ratios are $1/2,1/2,3/4$ and all others are at most one. Mix this vector with weight $4/5$ and the vector for $Y=-eX$ with weight $1/5$, using a fair bit for $X$ in the latter. Each of the three ratios is now $3/5$. Give this mixture mass $5/2$ and give each remaining slope $t$ mass one on $Y=-tX$. Normalize by $r-1/2$. Every coordinate loses at least $1/(r-1/2)$ from one.
+\end{proof}
+
+\noindent Applying the lemma to $(\lfloor 2^nU\rfloor,\lfloor 2^nF(U)\rfloor)$ costs only $O_T(1)$ bits from rounding, since each projected integer differs from $\lfloor2^nY_t\rfloor$ by a bounded integer. Hence $A_n(F)\ge d-O_T(1/n)$ for every continuous $F$. The same argument works conditionally on any dyadic input interval.
+
+\newpage
+\section{What small variation forces}
+Let $D_j=\lfloor 2^jU\rfloor$, $Q_t=\lfloor 2^NY_t\rfloor$, and let $L_j$ linearly interpolate $F$ on the dyadic grid at level $j$. Write $S_j=L_j'(U)$ off the grid. These slopes form a martingale for the input digits. Its mean absolute value $V_j=\E|S_j|$ is the polygonal variation.
+
+\begin{lemma}\label{small}
+For any sequence of functions with a common bound $\omega_F\le C\ell$, if $V_N=o(N)$ then $\sum_t H(Q_t)\ge (r-1)N-o(N)$.
+\end{lemma}
+\begin{proof}
+Put $R_j=|S_{j+1}-S_j|/(1+|S_j|)$. For $\phi(x)=|x|-\ln(1+|x|)$, twice integrating $\phi''(x)=(1+|x|)^{-2}$ along a segment gives
+\[
+ \phi(x+u)-\phi(x)-u\phi'(x)\ge\phi(|u|/(1+|x|)).
+\]
+Indeed $1+|x+su|\le1+|x|+s|u|$ for $0\le s\le1$. Taking expectations and telescoping yields $\sum_{j<N}\E\phi(R_j)\le V_N$, so $\sum_{j<N}\E R_j=o(N)$ by Jensen.
+
+For fixed $\delta>0$ mark a start $j<N$ if any forward interval $[j,j+k)$ ending by $N$ has average $R_i$ exceeding $\delta$. For each path greedily take such an interval at the first uncovered marked start. The disjoint intervals cover all marks, hence the expected number of marks is $o(N)$.
+Elsewhere $1+|S_{j+k}|\le(1+|S_j|)e^{\delta k}$ and $R_{j+k}\le(k+1)\delta$ when defined. Since $|L_{i+1}(U)-L_i(U)|\le 2^{-i-1}|S_{i+1}-S_i|$, the relative error
+\[
+ \frac{2^j|F(U)-L_j(U)|}{1+|S_j|}
+ \le \sum_{k\ge0}2^{-k-1}e^{\delta k}(k+1)\delta + C(N+1)2^{j-N}
+\]
+can be made arbitrarily small except on $o(N)$ starts in expectation, dropping the final $\lceil 2\log(N+1)\rceil$ starts and choosing $\delta$ sufficiently small.
+
+For every real $v$ at least $r-1$ slopes have $|v+t|\ge c_T(1+|v|)$ for some fixed $c_T>0$, by separation on bounded intervals and growth at infinity. Fix a block length $k$. Given $D_j$, select these slopes for $v=S_j$. Whenever the relative error is at most $c_T 2^{-k}$ and $j+k\le N$, each selected $Q_t$ locates $U$ in an interval of length $O_T(2^{-j-k})$ by inverting the affine approximation. Thus $D_{j+k}$ has $O_T(1)$ possible values there. Revealing the error flag costs at most one bit and on failure at most $k$ extra bits are needed. Sum $I(Q_t;D_{j+k}\mid D_j)$ over slopes and disjoint blocks starting at $j=0,k,2k,\ldots$. The chain rule bounds $\sum_t H(Q_t)$ below by $(r-1)\lfloor N/k\rfloor(k-O_T(1))-o_k(N)$. Let $k$ tend to infinity.
+\end{proof}
+
+\newpage
+\section{Why the critical infimum is never reached}
+If $\omega_F=o(\ell)$ then $V_N=o(N)$, so Lemma~\ref{small} gives $\liminf A_N\ge a$. Equality holds for a continuous piecewise linear function taking each slope $-t$ on one interval of length $1/r$. For each projection just one piece is constant. Conditioning on the piece changes entropy by at most $\log r$.
+
+Suppose now that $\omega_F\le C\ell$ and that along some sequence $N\to\infty$, allowing $F$ to vary, $A_N\to d$. Fix $\alpha$ with $d/a<\alpha<1$. We must have $V_{\lfloor\alpha N\rfloor}\ge cN$ for some $c>0$ eventually. Otherwise apply Lemma~\ref{small} on a subsequence at that earlier level and use monotonicity of binned entropy to get $\liminf A_N\ge \alpha a>d$ there.
+
+Partition the input digits into full blocks of length $m=\lfloor\sqrt N\rfloor$, discarding a terminal remainder. On each starting cell $D_j=i$ we have
+\[
+ \sum_t p_t I(Q_t;D_{j+m}\mid D_j=i)\ge dm-O_{C,T}(\log(N+2)).
+ \tag{1}
+\]
+Indeed replace $Q_t$ by the coarser output at precision $j+m$. Its weighted entropy on the cell is at least $dm-O_T(1)$ by Lemma~\ref{weights}, since the input supplies $m$ fair bits. After specifying $D_{j+m}$ each output occupies $O_{C,T}(N+1)$ bins by the modulus.
+
+Call a starting cell large if $|S_j|\ge cN/2$. On every block after $\lfloor\alpha N\rfloor$ these cells have total probability bounded below independently of $N$, since $V_j$ is nondecreasing and $|S_j|\le C(N+1)$. On them we can replace $d$ in (1) by a constant strictly closer to one, in aggregate.
+
+Indeed $\sum_{i<N}\E|S_{i+1}-S_i|^2\le C^2(N+1)^2$ by orthogonality. Consequently
+\[
+ \sum_j\sum_{i=j}^{j+m-1}\E|S_i-S_j|^2=O_C(mN^2),\qquad
+ \sum_{i<N}\E\big[2^{2i}|F(U)-L_i(U)|^2\big]=O_C(N^2),
+\]
+where $j$ runs over block starts. The second estimate follows from the interpolation bound in Lemma~\ref{small} by weighted Cauchy--Schwarz with weights $2^{i-l-1}$ for $i\le l<N$, and the geometric tail from $\|F-L_N\|_\infty\le C(N+1)2^{-N}$.
+
+Subdivide large blocks into fixed lengths $k$, losing fewer than $k$ bits per block. At all but $o_k(N)$ starts $i$ in expectation, $|S_i|\ge cN/4$ and $2^i|F(U)-L_i(U)|\le cN2^{-k}/16$ on the large cells, by the two estimates. Now every slope permits the decoding in Lemma~\ref{small}. The large-cell flag is known given $D_i$. Summing by the chain rule gives at least $(1-O_T(1)/k)$ bits per large-cell digit, up to $o_k(N)$ total error. Choose $k$ so this exceeds $d$. Using (1) elsewhere yields $\sum_t p_t H(Q_t)\ge(d+\eta)N$ eventually for some $\eta>0$, a contradiction. This proves the uniform gap.
+
+\newpage
+\section{Filling every digit}
+We adapt the discretization and covering argument of Green and Ruzsa \cite[proof of Proposition 2.1 and Lemma A.1]{gr} to finitely many integer projections. The upper bounds require a finite graph defined on \emph{every} digit of a radix. The companion paper \emph{Two thresholds for packing dimensions of projections of graphs} uses the same lemma. Write $[B]=\{0,\ldots,B-1\}$.
+\begin{lemma}\label{digits}
+For every $\epsilon>0$ and arbitrarily large integers $B$, there is $g:[B]\to[B]$ with $g(0)=0$ such that
+\[
+                   |\{g(i)+ti:i\in[B]\}|\le B^{d+\epsilon}
+                   \qquad(t\in T).
+\]
+\end{lemma}
+\begin{proof}
+Start with a finite configuration having $\log M/\log D<d+\epsilon/2$. Keep one point for each $x$. Take the $k$-fold product, with $B=D^k$ distinct first coordinates in $\R^k$. Choose a random additive map $\psi$ from the subgroup generated by all input and output vectors to $\R/\Z$, by giving a free abelian basis independent uniform circle values. Such a basis exists since this is a finitely generated torsion-free abelian group. Each nonzero difference maps uniformly onto the circle. Put $q(x)=\lfloor B\{\psi(x)\}\rfloor$, with braces denoting the representative in $[0,1)$.
+
+For distinct $x,x'$ the chance of $q(x)=q(x')$ is at most $2/B$, since the circle difference must be within $1/B$ of zero. The expected number of ordered collisions including the diagonal is at most $3B$. Thus some map occupies at least $B/3$ bins by Cauchy--Schwarz. Choose one point per occupied bin $i=q(x)$ and give it height $q(y)$. For each integer $t$, $q(y)+tq(x)$ differs from $q(y+tx)$ by a bounded integer depending on $T$ and a multiple of $B$ with bounded multiplier. Thus there are $O_T(M^k)$ projected values.
+
+Translate the occupied bins cyclically, keeping their heights. At most $O(\log B)$ translates cover $[B]$ since averaging covers at least a third of the remainder at each step. Each translate contributes at most twice as many projected values by wraparound. Choose one height per digit and reset $g(0)=0$. The count is $O_T(M^k\log B)+1$, as required for large $k$.
+\end{proof}
+
+\paragraph{The continuity problem.}
+Writing the input in base $B$ and replacing each digit $i$ by $g(i)$ compresses all projections, but gives jumps. Instead specify the values at finer and finer grid points while preserving both endpoints of every existing cell. On the last child the slope may become large. When a further increase would exceed a prescribed bound, keep that whole cell linear for one step. We will show that the extra information needed to describe these steps has small average cost.
+
+\newpage
+\section{A continuous construction with integer slopes}
+Take nondecreasing radices $B_j\ge 3$, digit functions $g_j$ as in Lemma~\ref{digits} with errors $\epsilon_j$, and $P_j=B_1\cdots B_j$, $P_0=1$. The level $j$ grid has mesh $1/P_j$. Start with zero at both endpoints of $[0,1]$. On a level $j-1$ cell of left endpoint $x$ and slope $v$ between its assigned endpoints, put $B=B_j$ and $M_j=j B_j^4$.
+\begin{itemize}
+\item If $B(|v|+1)\le M_j$, assign to $x+i/P_j$ the height $F(x)+g_j(i)/P_j$ for $0\le i<B$. Keep the old right endpoint.
+\item Otherwise subdivide by linear interpolation.
+\end{itemize}
+The new slopes are respectively the consecutive differences of digit heights followed by $Bv-g_j(B-1)$, or simply $v$. Thus slopes remain integers of magnitude at most $M_j$ by induction.
+
+We use either a constant radix or $B_j\le j$ eventually. The level $i+1$ interpolant differs from the previous one in sup norm by at most $(1+M_i)/P_i$ for $i\ge1$, by comparing values at the new grid points. Thus the interpolants converge uniformly to a continuous $F$. For $1/P_j\le h<1/P_{j-1}$ we have
+\[
+ \omega_F(h)\le M_j h+2\sum_{i\ge j}(1+M_i)/P_i=O(j B_{2j}^4 h).
+\]
+Indeed sum geometrically through $2j$, and beyond it use $M_i=O(i^5)$ and $P_i/P_j\ge3^{i-j}$. In particular the oscillation on a level $j$ cell is at most $O((j+1)^5/P_j)$ with a constant allowed to depend on the radix sequence.
+
+\paragraph{How often is a large slope encountered?}
+Write $v_j$ for the slope of the level $j$ cell containing $U$, with $v_0=0$. Given the parent, the expected absolute child slope is at most $|v_{j-1}|+2B_j$ by averaging the explicit list. Hence $\E|v_j|\le2jB_j$. Linear subdivision at step $j$ requires $|v_{j-1}|>jB_j^3-1$ and has probability at most $4/B_j^2$. In the other case only the last child can have $|v_j|>B_j$. It follows that
+\[
+                  \p(|v_j|>B_j)\le 1/B_j+4/B_j^2.
+\]
+
+\paragraph{What the decoder needs.}
+At step $j$ call the parent high if $|v_{j-1}|>B_j$. Send the high flags through level $n$ at cost at most $n$ bits. A low parent always uses the digit rule. If the input digit is $i$, the increment of the projected left endpoint in units of $1/P_j$ is then $g_j(i)+ti$, costing at most $(d+\epsilon_j)\log B_j$ bits of entropy. At a high parent send the input digit instead. At the beginning of each consecutive high run also send the exact parent slope. Its magnitude is at most $B_{j-1}^2+B_{j-1}$, since the previous parent was low. This costs $O(\log B_j)$ bits and the explicit rule now determines all increments along the run. No slope is needed on returning to low parents.
+\newpage
+\section{Attainment and the choice of radices}
+Conditioning first on the flag string justifies adding the logarithms of the corresponding alphabet sizes even when the symbols are dependent. The decoder recovers the projected left endpoint at level $n$. The oscillation estimate costs only $O_T(\log(n+2))$ further bits to locate the projected value at precision $N_n=\lfloor\log P_n\rfloor$. Consequently, with constants in the last term allowed to depend on the sequence,
+\begin{align*}
+ \hh_{N_n}(Y_t)\le {}&\sum_{j=1}^n(d+\epsilon_j)\log B_j + n\\
+ &+O\left(\sum_{j=2}^n\frac{\log B_j}{B_{j-1}}\right)+O_T(\log(n+2)).
+\end{align*}
+The high-parent bound uses monotonicity of the radices. Since $N_{n+1}/N_n\to1$, the upper dimension is controlled at all precisions by monotonicity of the dyadic entropies.
+
+\paragraph{At the logarithmic threshold.}
+Fix $\epsilon>0$ and take an arbitrarily large constant radix $B$ from Lemma~\ref{digits}. We have $\omega_F=O_B(\ell)$ since $j=O(\log(2/h))$ in the modulus estimate. The bound gives
+\[
+                   A(F)\le d+\epsilon+1/\log B+O(1/B).
+\]
+This proves the critical infimum. Any function satisfying the big-O condition near zero has some global constant by continuity, so the gap proved earlier excludes attainment.
+
+\paragraph{Above the logarithmic threshold.}
+Choose a strictly increasing sequence of admissible radices with errors tending to zero. Repeat each long enough before introducing the next so that eventually
+\[
+                B_j\le j,\qquad B_j^4\le L(2^{j/4}).
+\]
+This is possible however slowly $L$ grows. For $1/P_j\le h<1/P_{j-1}$ and large $j$ we have $B_{2j}^4\le L(2^{j/2})\le L(1/h)$. The required modulus follows. Divide by $\log P_n=\sum_{j\le n}\log B_j$. The weighted averages of $\epsilon_j$, $1/\log B_j$ and $1/B_{j-1}$ with weights $\log B_j$ tend to zero, since their tails are uniformly small and every fixed prefix has vanishing relative weight. The remaining $O_T(\log(n+2))$ term is also $o(\log P_n)$. Thus $A(F)=d$ by the finite lower bound. This completes the proof of Theorem~\ref{th}.
+
+\smallskip\noindent\small\textbf{Provenance.} OpenAI Codex developed the arguments and wrote this preprint under Mack Grenfell's direction. Gemini Neon reviewed an earlier draft. No human mathematical verification or peer review is claimed.
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{gr} B. Green and I. Ruzsa, \href{https://arxiv.org/abs/1712.02108}{On the arithmetic Kakeya conjecture of Katz and Tao}.
+\bibitem{kt} N. Katz and T. Tao, \href{https://arxiv.org/abs/math/9906097}{A new bound on partial sum-sets and difference-sets, and applications to the Kakeya conjecture}.
+\bibitem{ruzsa} I. Ruzsa, \href{https://doi.org/10.1002/rsa.20248}{Sumsets and entropy}.
+\bibitem{tao} T. Tao, \href{https://arxiv.org/abs/2511.15135}{Sum-difference exponents for boundedly many slopes, and rational complexity}.
+\bibitem{shin} T. Shin, \href{https://arxiv.org/abs/2612.36044}{A Gaussian lower bound construction for the sum-difference constant}, 2026.
+\bibitem{zong} Y. Zong, \href{https://arxiv.org/abs/2612.32114}{Sum-difference entropy and the classical value of repeated GHZ}, 2026.
+\end{thebibliography}
+\end{document}
